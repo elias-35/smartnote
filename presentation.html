@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composition Atmosphérique Terrestre - Évolution</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .section-header h2 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .subsection {
+            margin: 30px 0;
+            padding-left: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .subsection h3 {
+            color: #2a5298;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .text-block {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f3f5;
+            transition: background-color 0.3s ease;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .evolution {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+        }
+
+        .increase {
+            color: #28a745;
+        }
+
+        .decrease {
+            color: #dc3545;
+        }
+
+        .appear {
+            color: #007bff;
+        }
+
+        .arrow {
+            font-size: 1.2em;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .conclusion {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .conclusion strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        ul {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin: 10px 0;
+            line-height: 1.8;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .data-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .data-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .data-card h4 {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .data-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2a5298;
+            margin: 10px 0;
+        }
+
+        footer {
+            background: #2a5298;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Composition Atmosphérique Terrestre</h1>
+            <p>Évolution de l'atmosphère primitive à l'atmosphère actuelle</p>
+        </header>
+
+        <div class="content">
+            <!-- Section 1 -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>1. Comparaison des compositions atmosphériques terrestres primitive et actuelle</h2>
+                </div>
+
+                <div class="text-block">
+                    <p>En comparant les histogrammes du Document 1, on observe une <strong>différence majeure</strong> entre la composition de l'atmosphère primitive (il y a 4,6 milliards d'années) et celle de l'atmosphère actuelle.</p>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Gaz</th>
+                            <th>Atmosphère Primitive (4,6 Ga)</th>
+                            <th>Atmosphère Actuelle</th>
+                            <th>Évolution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Eau (H₂O)</strong></td>
+                            <td>~ 80%</td>
+                            <td>Traces</td>
+                            <td><span class="evolution decrease"><span class="arrow">↓</span> Forte diminution</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Diazote (N₂)</strong></td>
+                            <td>~ 5%</td>
+                            <td>~ 78%</td>
+                            <td><span class="evolution increase"><span class="arrow">↑</span> Forte augmentation</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dioxygène (O₂)</strong></td>
+                            <td>0%</td>
+                            <td>~ 21%</td>
+                            <td><span class="evolution appear"><span class="arrow">⭐</span> Forte apparition</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dioxyde de Carbone (CO₂)</strong></td>
+                            <td>~ 15%</td>
+                            <td>Traces</td>
+                            <td><span class="evolution decrease"><span class="arrow">↓</span> Forte diminution</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="subsection">
+                    <h3>Atmosphère Primitive</h3>
+                    <p>L'atmosphère primitive était dominée par la <span class="highlight">vapeur d'eau (H₂O)</span>, qui représentait environ <strong>80%</strong> de sa composition, et le <span class="highlight">dioxyde de carbone (CO₂)</span>, à hauteur d'environ <strong>15%</strong> (Doc. 1). Le diazote (N₂) et le dioxygène (O₂) n'étaient présents qu'à l'état de traces.</p>
+                </div>
+
+                <div class="subsection">
+                    <h3>Atmosphère Actuelle</h3>
+                    <p>L'atmosphère actuelle, en revanche, est majoritairement composée de <span class="highlight">diazote (N₂)</span> à environ <strong>78%</strong> et de <span class="highlight">dioxygène (O₂)</span> à environ <strong>21%</strong> (Doc. 1). Les gaz dominants de l'ère primitive, H₂O et CO₂, ont presque totalement disparu de l'atmosphère, étant aujourd'hui sous forme liquide (océans) ou piégée dans les roches. L'apparition du dioxygène est une évolution cruciale, liée au développement de la vie photosynthétique.</p>
+                </div>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>2. Origine de la composition de l'atmosphère primitive</h2>
+                </div>
+
+                <div class="text-block">
+                    <p>La composition de l'atmosphère primitive s'explique par un <strong>double apport</strong> : le dégazage du manteau terrestre (activité volcanique) et le bombardement météoritique et cométaire.</p>
+                </div>
+
+                <div class="subsection">
+                    <h3>A. Dégazage du manteau terrestre (Volcanisme) - Doc. 2</h3>
+
+                    <ul>
+                        <li>Le Document 2 indique qu'un <strong>intense dégazage</strong> provenant du manteau terrestre s'est produit dans les <span class="highlight">150 premiers millions d'années</span>.</li>
+                        <li>Ce dégazage est associé aux <strong>éruptions volcaniques</strong> (comme celle du Sinabung présentée).</li>
+                        <li>La composition chimique des gaz volcaniques montre qu'ils étaient principalement constitués de :
+                            <div class="data-grid">
+                                <div class="data-card">
+                                    <h4>Vapeur d'eau (H₂O)</h4>
+                                    <div class="data-value">82%</div>
+                                </div>
+                                <div class="data-card">
+                                    <h4>Dioxyde de carbone (CO₂)</h4>
+                                    <div class="data-value">14%</div>
+                                </div>
+                                <div class="data-card">
+                                    <h4>Diazote (N₂)</h4>
+                                    <div class="data-value">4%</div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>Ces gaz émis ont formé les <strong>premiers constituants de l'atmosphère</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>B. Bombardement météoritique et cométaire - Doc. 3</h3>
+
+                    <ul>
+                        <li>Le Document 3 mentionne qu'au début de son histoire, la Terre a subi un <strong>important bombardement de météorites et de comètes</strong>.</li>
+                        <li>Ces objets cosmiques étaient <span class="highlight">riches en eau</span> et ont également entraîné un dégazage lors de leur chauffage.</li>
+                        <li>La composition des gaz dégagés par le chauffage d'une chondrite (type de météorite) est similaire à celle des gaz volcaniques :
+                            <div class="data-grid">
+                                <div class="data-card">
+                                    <h4>Vapeur d'eau (H₂O)</h4>
+                                    <div class="data-value">78%</div>
+                                </div>
+                                <div class="data-card">
+                                    <h4>Dioxyde de carbone (CO₂)</h4>
+                                    <div class="data-value">20%</div>
+                                </div>
+                                <div class="data-card">
+                                    <h4>Diazote (N₂)</h4>
+                                    <div class="data-value">2%</div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>Cet apport externe a donc contribué significativement à la masse et à la composition gazeuse de l'atmosphère primitive, renforçant l'apport du volcanisme.</li>
+                    </ul>
+                </div>
+
+                <div class="conclusion">
+                    <strong>Conclusion partielle :</strong>
+                    <p>L'atmosphère primitive est née des gaz émis par le volcanisme interne (dégazage du manteau) et des gaz relâchés par le bombardement d'objets riches en éléments volatils (météorites/comètes). Ces deux sources ont principalement injecté H₂O, CO₂ et N₂ dans l'atmosphère naissante.</p>
+                </div>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>3. États physiques de l'eau sur la Terre primitive et actuelle</h2>
+                </div>
+
+                <div class="text-block">
+                    <p>Pour déterminer l'état physique de l'eau sur la Terre primitive et actuelle, il faut utiliser le <strong>diagramme de phases de l'eau</strong> (Doc. 4) avec les conditions atmosphériques (pression et température) fournies dans le tableau.</p>
+                </div>
+
+                <div class="subsection">
+                    <h3>A. Conditions sur la Terre Actuelle</h3>
+
+                    <div class="info-box">
+                        <ul>
+                            <li><strong>Pression moyenne :</strong> 1 atm</li>
+                            <li><strong>Température moyenne :</strong> 15 °C</li>
+                            <li><strong>Détermination de l'état :</strong> En plaçant le point (15 °C ; 1 atm) sur le diagramme de phases, on se trouve clairement dans la zone de l'eau liquide.</li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box">
+                        <strong>État physique de l'eau :</strong> <span class="highlight">Eau liquide</span> (Formant les océans, l'hydrosphère).
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>B. Conditions sur la Terre Primitive</h3>
+
+                    <p>Le Document 4 postule que l'atmosphère primitive de la Terre présentait des conditions similaires à l'atmosphère actuelle de Vénus.</p>
+
+                    <div class="warning-box">
+                        <ul>
+                            <li><strong>Pression moyenne (assimilée à Vénus) :</strong> 92 atm</li>
+                            <li><strong>Température moyenne (assimilée à Vénus) :</strong> 470 °C</li>
+                            <li><strong>Détermination de l'état :</strong> En plaçant le point (470 °C ; 92 atm) sur le diagramme de phases, on se trouve bien au-delà de la courbe de vaporisation, dans la zone de la vapeur d'eau. Même si le graphique ne va pas jusqu'à 92 atm, à 470°C, l'eau est nécessairement gazeuse.</li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box">
+                        <strong>État physique de l'eau :</strong> <span class="highlight">Vapeur d'eau</span> (L'eau était un gaz constituant majeur de l'atmosphère primitive, comme vu dans le Doc. 1).
+                    </div>
+                </div>
+
+                <div class="conclusion">
+                    <strong>Conclusion :</strong>
+                    <p>Sur la Terre primitive, l'eau était sous forme de vapeur en raison de la forte température et haute pression. Avec le refroidissement progressif de la Terre (chute de la température en dessous de 100 °C pour des pressions proches de 1 atm), la vapeur d'eau atmosphérique a pu se condenser pour former l'eau liquide qui constitue les océans actuels.</p>
+                </div>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>4. Double origine de l'hydrosphère terrestre</h2>
+                </div>
+
+                <div class="text-block">
+                    <p>L'hydrosphère (l'ensemble de l'eau liquide sur Terre, Doc. 4 - Vocabulaire) a une <strong>double origine</strong> en termes d'apport d'eau et un mécanisme de formation lié au refroidissement.</p>
+                </div>
+
+                <div class="subsection">
+                    <h3>A. Double Apport de l'eau (H₂O) - Doc. 2 et Doc. 3</h3>
+
+                    <p>Comme établi dans la question 2, la source de l'eau qui a formé l'hydrosphère est double :</p>
+
+                    <div class="info-box">
+                        <strong>Origine Interne (Doc. 2) :</strong>
+                        <p>L'eau était un composant majoritaire des gaz (82%) émis par le dégazage volcanique du manteau terrestre.</p>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Origine Externe (Doc. 3) :</strong>
+                        <p>L'eau a été massivement apportée par le bombardement de comètes et de météorites (chondrites) riches en eau.</p>
+                    </div>
+
+                    <p>Ces deux sources ont injecté de grandes quantités de vapeur d'eau dans l'atmosphère primitive.</p>
+                </div>
+
+                <div class="subsection">
+                    <h3>B. Mécanisme de Condensation et Formation de l'Hydrosphère - Doc. 4</h3>
+
+                    <ul>
+                        <li>Initialement, l'eau était sous forme de <span class="highlight">vapeur d'eau</span> dans l'atmosphère primitive (Doc. 1 : ~80% ; Doc. 4 : conditions de Vénus, 470 °C).</li>
+                        <li>Pour que cette vapeur se transforme en eau liquide, la Terre a dû <strong>se refroidir</strong>.</li>
+                        <li>Le Document 4 montre que pour une pression proche de 1 atm, l'eau passe de l'état gazeux (vapeur) à l'état liquide dès que la température descend sous <span class="highlight">100 °C</span>.</li>
+                        <li>Une fois la température suffisamment basse, la vapeur d'eau primitive s'est <strong>condensée</strong> (précipitations massives et prolongées) pour former l'eau liquide qui a rempli les bassins terrestres, donnant naissance aux océans et à l'hydrosphère actuelle.</li>
+                    </ul>
+                </div>
+
+                <div class="conclusion">
+                    <strong>Conclusion :</strong>
+                    <p>L'hydrosphère a une double origine car l'eau qui la compose provient à la fois de l'activité interne (volcanisme) et de l'apport externe (bombardement), et sa formation en tant qu'eau liquide a nécessité le refroidissement de la Terre, permettant la condensation de la vapeur d'eau primitive.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 - Présentation scientifique sur l'évolution de l'atmosphère terrestre</p>
+        </footer>
+    </div>
+</body>
+</html>
