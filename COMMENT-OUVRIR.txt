@@ -1,0 +1,28 @@
+═══════════════════════════════════════════════════════
+   📖 COMMENT OUVRIR LA CARTE MENTALE - INSTRUCTIONS
+═══════════════════════════════════════════════════════
+
+🎯 MÉTHODE 1 : La plus simple
+──────────────────────────────────────────────────────
+1. Allez dans le dossier "smartnote"
+2. Double-cliquez sur le fichier : carte-mentale-combinatoire.html
+3. Ça s'ouvre dans votre navigateur !
+
+🎯 MÉTHODE 2 : Avec le script
+──────────────────────────────────────────────────────
+Dans un terminal :
+   cd smartnote
+   bash OUVRIR-CARTE-MENTALE.sh
+
+🎯 MÉTHODE 3 : Copier-coller le chemin
+──────────────────────────────────────────────────────
+Ouvrez votre navigateur (Chrome, Firefox...) et collez dans la barre d'adresse :
+   file:///home/user/smartnote/carte-mentale-combinatoire.html
+
+═══════════════════════════════════════════════════════
+
+📁 FICHIERS DISPONIBLES :
+- carte-mentale-combinatoire.html  → Carte mentale interactive
+- fiche-combinatoire.md            → Fiche de révision complète
+
+═══════════════════════════════════════════════════════
