@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte Mentale - Combinatoire et Dénombrement</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .mind-map {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .central-node {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px 50px;
+            border-radius: 50px;
+            font-size: 2em;
+            font-weight: bold;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .central-node:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 10px 40px rgba(245, 87, 108, 0.5);
+            }
+            50% {
+                box-shadow: 0 10px 60px rgba(245, 87, 108, 0.8);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .branches {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            width: 100%;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .branch {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .branch::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            transition: height 0.3s ease;
+        }
+
+        .branch:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .branch:hover::before {
+            height: 100%;
+            opacity: 0.1;
+        }
+
+        .branch.color-1::before { background: linear-gradient(90deg, #667eea, #764ba2); }
+        .branch.color-2::before { background: linear-gradient(90deg, #f093fb, #f5576c); }
+        .branch.color-3::before { background: linear-gradient(90deg, #4facfe, #00f2fe); }
+        .branch.color-4::before { background: linear-gradient(90deg, #43e97b, #38f9d7); }
+
+        .branch-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .branch.color-1 .branch-title { color: #667eea; }
+        .branch.color-2 .branch-title { color: #f5576c; }
+        .branch.color-3 .branch-title { color: #00a8cc; }
+        .branch.color-4 .branch-title { color: #38f9d7; }
+
+        .icon {
+            font-size: 1.3em;
+        }
+
+        .branch-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .sub-branch {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 12px 0;
+            border-left: 4px solid;
+            transition: all 0.3s ease;
+        }
+
+        .branch.color-1 .sub-branch { border-left-color: #667eea; }
+        .branch.color-2 .sub-branch { border-left-color: #f5576c; }
+        .branch.color-3 .sub-branch { border-left-color: #00a8cc; }
+        .branch.color-4 .sub-branch { border-left-color: #38f9d7; }
+
+        .sub-branch:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .sub-branch-title {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .formula {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 8px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-align: center;
+            color: #856404;
+        }
+
+        .example {
+            background: #d1ecf1;
+            border-left: 4px solid #0c5460;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-size: 0.95em;
+            color: #0c5460;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 8px 0;
+            text-align: center;
+            font-weight: 600;
+            color: #721c24;
+        }
+
+        .key-point {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            color: #155724;
+        }
+
+        .toggle-details {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-details:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .details.active {
+            max-height: 2000px;
+        }
+
+        .recap-table {
+            margin-top: 30px;
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            .central-node {
+                font-size: 1.5em;
+                padding: 20px 30px;
+            }
+            .branches {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Carte Mentale : Combinatoire et Dénombrement</h1>
+
+        <div class="mind-map">
+            <div class="central-node" onclick="toggleAllBranches()">
+                COMBINATOIRE & DÉNOMBREMENT
+            </div>
+
+            <div class="branches">
+                <!-- Branche 1: Principes de base -->
+                <div class="branch color-1">
+                    <div class="branch-title">
+                        <span class="icon">➕✖️</span>
+                        Principes de base
+                    </div>
+                    <div class="branch-content">
+                        <div class="sub-branch">
+                            <div class="sub-branch-title">Principe Additif</div>
+                            <div class="formula">Card(E₁ ∪ E₂) = Card(E₁) + Card(E₂)</div>
+                            <div class="key-point">✅ Pour ensembles DISJOINTS</div>
+                            <button class="toggle-details" onclick="toggleDetails(this)">Voir détails</button>
+                            <div class="details">
+                                <div class="example">
+                                    <strong>Exemple :</strong> 16 élèves font du latin, 14 font du théâtre, 5 font les deux, 8 n'en font aucun.<br>
+                                    Total : 11 + 5 + 9 + 8 = 33 élèves
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sub-branch">
+                            <div class="sub-branch-title">Principe Multiplicatif</div>
+                            <div class="formula">Card(E₁ × E₂ × ... × Eₚ) = Card(E₁) × Card(E₂) × ... × Card(Eₚ)</div>
+                            <div class="key-point">✅ Pour choix SUCCESSIFS</div>
+                            <button class="toggle-details" onclick="toggleDetails(this)">Voir détails</button>
+                            <div class="details">
+                                <div class="example">
+                                    <strong>Exemple :</strong> 3 entrées × 4 plats × 2 desserts = 24 menus différents
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branche 2: k-uplets -->
+                <div class="branch color-2">
+                    <div class="branch-title">
+                        <span class="icon">🎲</span>
+                        k-uplets
+                    </div>
+                    <div class="branch-content">
+                        <div class="warning">⚠️ ORDRE compte, répétition AUTORISÉE ⚠️</div>
+
+                        <div class="sub-branch">
+                            <div class="sub-branch-title">k-uplets avec répétition</div>
+                            <div class="formula">Card(Eᵏ) = nᵏ</div>
+                            <button class="toggle-details" onclick="toggleDetails(this)">Voir détails</button>
+                            <div class="details">
+                                <div class="example">
+                                    <strong>Exemple :</strong> Lancer 2 dés → 6² = 36 possibilités<br>
+                                    (1,2) ≠ (2,1)
+                                </div>
+                                <div class="example">
+                                    <strong>Digicode :</strong> 2 lettres + 10 chiffres<br>
+                                    26² × 10¹⁰ ≈ 7 000 milliards
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sub-branch">
+                            <div class="sub-branch-title">Arrangements (sans répétition)</div>
+                            <div class="formula">n!/(n-k)! = n × (n-1) × ... × (n-k+1)</div>
+                            <button class="toggle-details" onclick="toggleDetails(this)">Voir détails</button>
+                            <div class="details">
+                                <div class="example">
+                                    <strong>Exemple :</strong> Triplets de {a,b,o,p,r}<br>
+                                    5 × 4 × 3 = 60 possibilités
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branche 3: Permutations -->
+                <div class="branch color-3">
+                    <div class="branch-title">
+                        <span class="icon">🔄</span>
+                        Permutations
+                    </div>
+                    <div class="branch-content">
+                        <div class="warning">⚠️ ORDRE compte, TOUS les éléments ⚠️</div>
+
+                        <div class="sub-branch">
+                            <div class="sub-branch-title">Formule</div>
+                            <div class="formula">n!</div>
+                            <div class="key-point">Une permutation utilise TOUS les éléments (k = n)</div>
+                            <button class="toggle-details" onclick="toggleDetails(this)">Voir détails</button>
+                            <div class="details">
+                                <div class="example">
+                                    <strong>Factorielle :</strong><br>
+                                    5! = 1 × 2 × 3 × 4 × 5 = 120<br>
+                                    0! = 1 (par convention)
+                                </div>
+                                <div class="example">
+                                    <strong>Exemple :</strong> 3 personnes sur un banc à 3 places<br>
+                                    3! = 6 façons différentes
+                                </div>
+                                <div class="example">
+                                    <strong>Anagrammes :</strong> Le mot "MDR" a 3! = 6 anagrammes
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branche 4: Combinaisons -->
+                <div class="branch color-4">
+                    <div class="branch-title">
+                        <span class="icon">🎯</span>
+                        Combinaisons
+                    </div>
+                    <div class="branch-content">
+                        <div class="warning">⚠️ ORDRE ne compte PAS, pas de répétition ⚠️</div>
+
+                        <div class="sub-branch">
+                            <div class="sub-branch-title">Formule</div>
+                            <div class="formula">C(n,k) = n! / (k!(n-k)!)</div>
+                            <div class="key-point">{1,2} = {2,1} → même combinaison !</div>
+                            <button class="toggle-details" onclick="toggleDetails(this)">Voir détails</button>
+                            <div class="details">
+                                <div class="example">
+                                    <strong>Cas particuliers :</strong><br>
+                                    C(n,0) = 1<br>
+                                    C(n,n) = 1<br>
+                                    C(n,1) = n
+                                </div>
+                                <div class="example">
+                                    <strong>Exemple :</strong> Élire 4 délégués parmi 34 élèves<br>
+                                    C(34,4) = 46 376 possibilités
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sub-branch">
+                            <div class="sub-branch-title">Triangle de Pascal</div>
+                            <div class="formula">C(n,k) + C(n,k+1) = C(n+1,k+1)</div>
+                            <div class="formula">C(n,k) = C(n,n-k)</div>
+                            <button class="toggle-details" onclick="toggleDetails(this)">Voir triangle</button>
+                            <div class="details">
+                                <div style="text-align: center; font-family: monospace; padding: 10px; background: #f8f9fa; border-radius: 8px; margin-top: 10px;">
+                                    1<br>
+                                    1 1<br>
+                                    1 2 1<br>
+                                    1 3 3 1<br>
+                                    1 4 6 4 1<br>
+                                    1 5 10 10 5 1<br>
+                                    1 6 15 20 15 6 1
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sub-branch">
+                            <div class="sub-branch-title">Parties d'un ensemble</div>
+                            <div class="formula">Nombre de sous-ensembles = 2ⁿ</div>
+                            <button class="toggle-details" onclick="toggleDetails(this)">Voir détails</button>
+                            <div class="details">
+                                <div class="example">
+                                    <strong>Exemple :</strong> E = {1,2,3}<br>
+                                    Parties : ∅, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}<br>
+                                    Total : 2³ = 8
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tableau récapitulatif -->
+            <div class="recap-table">
+                <div style="font-size: 1.5em; font-weight: bold; color: #667eea; margin-bottom: 15px; text-align: center;">
+                    📋 Tableau Récapitulatif
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Ordre ?</th>
+                            <th>Répétition ?</th>
+                            <th>Formule</th>
+                            <th>Exemple</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>k-uplets</strong></td>
+                            <td>✅ OUI</td>
+                            <td>✅ OUI</td>
+                            <td><code>nᵏ</code></td>
+                            <td>Mots de 3 lettres : 26³</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Arrangements</strong></td>
+                            <td>✅ OUI</td>
+                            <td>❌ NON</td>
+                            <td><code>n!/(n-k)!</code></td>
+                            <td>Mots de 3 lettres différentes : 26×25×24</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Permutations</strong></td>
+                            <td>✅ OUI</td>
+                            <td>❌ NON</td>
+                            <td><code>n!</code></td>
+                            <td>Anagrammes de "MDR" : 3!</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Combinaisons</strong></td>
+                            <td>❌ NON</td>
+                            <td>❌ NON</td>
+                            <td><code>n!/(k!(n-k)!)</code></td>
+                            <td>Tirer 3 jetons parmi 6 : C(6,3)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Points clés -->
+            <div class="recap-table" style="margin-top: 25px;">
+                <div style="font-size: 1.5em; font-weight: bold; color: #f5576c; margin-bottom: 15px; text-align: center;">
+                    🎓 Points Clés à Retenir
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px;">
+                    <div class="key-point">
+                        <strong>1.</strong> Ensembles DISJOINTS → ADDITIONNER
+                    </div>
+                    <div class="key-point">
+                        <strong>2.</strong> Choix SUCCESSIFS → MULTIPLIER
+                    </div>
+                    <div class="key-point">
+                        <strong>3.</strong> n! croît TRÈS rapidement
+                    </div>
+                    <div class="key-point">
+                        <strong>4.</strong> Ordre important ? → Arrangements ou Permutations
+                    </div>
+                    <div class="key-point">
+                        <strong>5.</strong> Ordre pas important ? → Combinaisons
+                    </div>
+                    <div class="key-point">
+                        <strong>6.</strong> Triangle de Pascal : C(n,k) + C(n,k+1) = C(n+1,k+1)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📚 Cours de Combinatoire et Dénombrement</p>
+            <p>Yvan Monka – Académie de Strasbourg – www.maths-et-tiques.fr</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleDetails(button) {
+            const details = button.nextElementSibling;
+            details.classList.toggle('active');
+            button.textContent = details.classList.contains('active') ? 'Masquer détails' : 'Voir détails';
+        }
+
+        function toggleAllBranches() {
+            const allDetails = document.querySelectorAll('.details');
+            const allButtons = document.querySelectorAll('.toggle-details');
+            const anyOpen = Array.from(allDetails).some(d => d.classList.contains('active'));
+
+            allDetails.forEach(details => {
+                if (anyOpen) {
+                    details.classList.remove('active');
+                } else {
+                    details.classList.add('active');
+                }
+            });
+
+            allButtons.forEach(button => {
+                button.textContent = anyOpen ? 'Voir détails' : 'Masquer détails';
+            });
+        }
+
+        // Animation d'entrée des branches
+        window.addEventListener('load', () => {
+            const branches = document.querySelectorAll('.branch');
+            branches.forEach((branch, index) => {
+                branch.style.opacity = '0';
+                branch.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    branch.style.transition = 'all 0.6s ease';
+                    branch.style.opacity = '1';
+                    branch.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+        });
+    </script>
+</body>
+</html>
